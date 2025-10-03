@@ -14,8 +14,13 @@ public fun create(ctx: &mut TxContext) {
     value: 0
   })
 }
-
+//increment function
 public fun increment(counter: &mut Counter) {
   counter.value = counter.value + 1;
+}
+//set value function
+public fun set_value(counter: &mut Counter, value: u64, ctx: &TxContext) {
+  assert!(counter.owner == ctx.sender(), 0);
+  counter.value = value;
 }
 
